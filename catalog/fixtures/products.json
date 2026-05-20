@@ -1,0 +1,54 @@
+[
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+      "name": "Удобный сервис рассылок",
+      "description": "Неограниченная лицензия, поддержка, установка на сервер, получение обновлений.",
+      "image": null,
+      "category": 1,
+      "price": "140.00",
+      "created_at": "2026-05-15T10:00:00Z",
+      "updated_at": "2026-05-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+      "name": "Бот для уведомлений",
+      "description": "Telegram-бот для отправки уведомлений пользователям.",
+      "image": null,
+      "category": 2,
+      "price": "89.00",
+      "created_at": "2026-05-15T11:00:00Z",
+      "updated_at": "2026-05-15T11:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+      "name": "Пакет микросервисов",
+      "description": "Набор шаблонов для быстрого старта микросервисной архитектуры.",
+      "image": null,
+      "category": 3,
+      "price": "199.00",
+      "created_at": "2026-05-15T12:00:00Z",
+      "updated_at": "2026-05-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+      "name": "Веб-приложение CRM",
+      "description": "Готовое веб-приложение для управления клиентами.",
+      "image": null,
+      "category": 3,
+      "price": "250.00",
+      "created_at": "2026-05-15T13:00:00Z",
+      "updated_at": "2026-05-15T13:00:00Z"
+    }
+  }
+]

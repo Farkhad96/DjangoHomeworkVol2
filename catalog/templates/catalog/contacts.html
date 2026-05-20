@@ -1,0 +1,71 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Skystore — Контакты{% endblock %}
+
+{% block header %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Контакты</h1>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if success %}
+<div class="alert alert-success" role="alert">
+    Спасибо, {{ form_data.name }}! Ваше сообщение успешно отправлено. Мы свяжемся с вами по телефону {{ form_data.phone }}.
+</div>
+{% endif %}
+
+<div class="row text-start mb-4">
+    <div class="col-lg-9 col-md-6 col-sm-12">
+        <div class="card mb-4 box-shadow">
+            <div class="card-body">
+                <table class="table table-striped">
+                    {% if contact %}
+                    <tr>
+                        <td class="w-25">Страна</td>
+                        <td>{{ contact.country }}</td>
+                    </tr>
+                    <tr>
+                        <td class="w-25">ИНН</td>
+                        <td>{{ contact.inn }}</td>
+                    </tr>
+                    <tr>
+                        <td class="w-25">Адрес</td>
+                        <td>{{ contact.address }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">Контактные данные пока не добавлены.</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="card mb-4 box-shadow">
+            <div class="card-header">
+                <h4 class="my-0 font-weight-normal">Свяжитесь с нами</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'catalog:contacts' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name">Имя</label>
+                        <input type="text" name="name" class="form-control" id="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone">Телефон</label>
+                        <input type="text" name="phone" class="form-control" id="phone" placeholder="Контактный телефон" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message">Сообщение</label>
+                        <textarea name="message" class="form-control" id="message" placeholder="Ваше сообщение" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-lg btn-outline-primary w-100">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
