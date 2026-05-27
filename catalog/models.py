@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -28,10 +29,22 @@ class Product(models.Model):
         related_name='products',
         verbose_name='Категория',
     )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name='products',
+        blank=True,
+        null=True,
+        verbose_name='Владелец',
+    )
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
         verbose_name='Цена за покупку',
+    )
+    is_published = models.BooleanField(
+        default=False,
+        verbose_name='Опубликован',
     )
     created_at = models.DateTimeField(
         auto_now_add=True,
@@ -46,6 +59,9 @@ class Product(models.Model):
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
         ordering = ['-created_at']
+        permissions = [
+            ('can_unpublish_product', 'Может снимать продукт с публикации'),
+        ]
 
     def __str__(self):
         return self.name

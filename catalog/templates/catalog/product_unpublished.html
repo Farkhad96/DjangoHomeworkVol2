@@ -1,0 +1,26 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Публикация отменена — Skystore{% endblock %}
+
+{% block header %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Публикация отменена</h1>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-6">
+        <div class="card box-shadow">
+            <div class="card-body text-center">
+                <p class="mb-4">Товар <strong>«{{ product.name }}»</strong> снят с публикации.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{% url 'catalog:product_detail' product.pk %}" class="btn btn-outline-primary">Открыть карточку</a>
+                    <a href="{% url 'catalog:home' %}" class="btn btn-link">В каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
