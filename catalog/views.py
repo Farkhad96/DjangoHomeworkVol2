@@ -1,5 +1,7 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.http import Http404
+from django.core.cache import cache
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views import View
@@ -7,6 +9,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 
 from catalog.forms import ProductForm
 from catalog.models import Contact, Product
+from catalog.services import get_category_with_products
 
 PRODUCTS_PER_PAGE = 3
 
@@ -34,6 +37,25 @@ class ProductDetailView(LoginRequiredMixin, DetailView):
         if self.request.user.has_perm('catalog.can_unpublish_product'):
             return obj
         raise Http404
+
+    def get(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if self.object.is_published:
+            cache_key = f'product_{self.object.pk}'
+            cached_html = cache.get(cache_key)
+            if cached_html is not None:
+                return HttpResponse(cached_html)
+
+            context = self.get_context_data(object=self.object)
+            response = self.render_to_response(context)
+            cache.set(
+                cache_key,
+                response.content,
+                timeout=getattr(settings, 'CACHE_TTL_SECONDS', 300),
+            )
+            return response
+
+        return super().get(request, *args, **kwargs)
 
 
 class ProductCreateView(LoginRequiredMixin, CreateView):
@@ -105,4 +127,21 @@ class ContactsView(View):
                     'message': request.POST.get('message', ''),
                 },
             },
+        )
+
+
+class CategoryProductsView(View):
+    template_name = 'catalog/category_products.html'
+
+    def get(self, request, *args, **kwargs):
+        category_id = kwargs.get('category_id')
+        category_slug = kwargs.get('category_slug')
+        category, products = get_category_with_products(
+            category_id=category_id,
+            category_slug=category_slug,
+        )
+        return render(
+            request,
+            self.template_name,
+            {'category': category, 'products': products},
         )

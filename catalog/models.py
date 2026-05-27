@@ -4,6 +4,13 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField(max_length=100, verbose_name='Наименование')
+    slug = models.SlugField(
+        max_length=150,
+        unique=True,
+        blank=True,
+        null=True,
+        verbose_name='Slug',
+    )
     description = models.TextField(blank=True, verbose_name='Описание')
 
     class Meta:
