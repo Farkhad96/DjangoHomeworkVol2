@@ -1,0 +1,50 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Skystore{% endblock %}
+
+{% block header %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-5">{{ product.name }}</h1>
+    <p class="lead text-muted">{{ product.category.name }}</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-5">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+        {% else %}
+        <div class="bg-light rounded d-flex align-items-center justify-content-center shadow" style="height: 300px;">
+            <span class="text-muted">Изображение отсутствует</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <div class="card box-shadow">
+            <div class="card-body">
+                <h2 class="card-title">${{ product.price }}</h2>
+                <p class="card-text">{{ product.description }}</p>
+                <p class="text-muted small">
+                    Создан: {{ product.created_at|date:"d.m.Y H:i" }}<br>
+                    Обновлён: {{ product.updated_at|date:"d.m.Y H:i" }}
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if user.is_authenticated and (user == product.owner or perms.catalog.can_unpublish_product) %}
+                    <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-outline-secondary">Редактировать</a>
+                    <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-outline-danger">Удалить</a>
+                    {% endif %}
+                    {% if perms.catalog.can_unpublish_product and product.is_published %}
+                    <form method="post" action="{% url 'catalog:product_unpublish' product.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-warning">Снять с публикации</button>
+                    </form>
+                    {% endif %}
+                    <a href="{% url 'catalog:home' %}" class="btn btn-outline-primary">← Вернуться в каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

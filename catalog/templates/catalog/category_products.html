@@ -1,0 +1,39 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ category.name }} — товары категории{% endblock %}
+
+{% block header %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">{{ category.name }}</h1>
+    {% if category.description %}
+    <p class="lead text-muted">{{ category.description }}</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row text-center">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 box-shadow">
+            {% if product.image %}
+            <img src="/media/{{ product.image }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span class="text-muted">Нет изображения</span>
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h4 class="card-title">{{ product.name }}</h4>
+                <p class="card-text text-start flex-grow-1">{{ product.description|truncatechars:100 }}</p>
+                <h3 class="card-title pricing-card-title">${{ product.price }}</h3>
+                <a href="{% url 'catalog:product_detail' product.id %}" class="btn btn-outline-primary mt-auto">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">В этой категории пока нет опубликованных товаров.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

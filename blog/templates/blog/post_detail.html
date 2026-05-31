@@ -1,0 +1,36 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ post.title }} — Блог{% endblock %}
+
+{% block header %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-5">{{ post.title }}</h1>
+    <p class="lead text-muted">{{ post.created_at|date:"d.m.Y H:i" }} · {{ post.views_count }} просмотров</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-5">
+        {% if post.preview %}
+        <img src="{{ post.preview.url }}" class="img-fluid rounded shadow" alt="{{ post.title }}">
+        {% else %}
+        <div class="bg-light rounded d-flex align-items-center justify-content-center shadow" style="height: 300px;">
+            <span class="text-muted">Превью отсутствует</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <div class="card box-shadow">
+            <div class="card-body">
+                <p class="card-text">{{ post.content|linebreaks }}</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'blog:post_list' %}" class="btn btn-outline-primary">← К списку статей</a>
+                    <a href="{% url 'blog:post_update' post.pk %}" class="btn btn-outline-secondary">Редактировать</a>
+                    <a href="{% url 'blog:post_delete' post.pk %}" class="btn btn-outline-danger">Удалить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
